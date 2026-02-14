@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Page Copilot",
+  "description": "Floating reading assistant for section summaries and highlight-based Q&A.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "sidePanel",
+    "scripting",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/copilot-16.svg",
+    "32": "icons/copilot-32.svg",
+    "48": "icons/copilot-48.svg",
+    "128": "icons/copilot-128.svg"
+  },
+  "commands": {
+    "toggle-copilot": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Toggle Page Copilot side panel"
+    }
+  }
+}

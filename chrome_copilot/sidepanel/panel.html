@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Copilot</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="panel-root" data-page-copilot-root>
+      <header class="toolbar">
+        <div class="title">Page Copilot</div>
+        <div class="controls">
+          <button id="analyzeBtn" class="btn">Analyze page</button>
+          <button id="refreshBtn" class="btn">Refresh</button>
+          <label class="inline-toggle">
+            <input type="checkbox" id="visibleOnly" /> Only visible
+          </label>
+          <button id="openSettings" class="btn outline">Settings</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Primary">
+        <button class="tab active" data-tab="summary" role="tab" aria-selected="true">Summary</button>
+        <button class="tab" data-tab="chat" role="tab" aria-selected="false">Chat</button>
+      </nav>
+
+      <section id="summary" class="panel-content tab-panel active" role="tabpanel">
+        <p id="summaryStatus" class="status">Open side panel on a page to analyze it.</p>
+        <div id="overallSummary" class="overall-summary"></div>
+        <div id="sectionsContainer" class="sections"></div>
+      </section>
+
+      <section id="chat" class="panel-content tab-panel" role="tabpanel" hidden>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <div class="chat-input-row">
+          <textarea id="chatInput" rows="3" placeholder="Ask anything about this page or the selected section"></textarea>
+          <button id="sendChat" class="btn">Send</button>
+        </div>
+      </section>
+
+      <section id="settings" class="inline-banner">
+        <button id="openOptions" class="btn outline">Open extension settings</button>
+      </section>
+    </div>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

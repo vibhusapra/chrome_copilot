@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Copilot settings</title>
+    <link rel="stylesheet" href="../sidepanel/panel.css" />
+  </head>
+  <body>
+    <div class="panel-root" style="max-width: 680px;">
+      <h1 style="margin: 0 0 8px;">Page Copilot Settings</h1>
+      <p class="status" id="saveStatus">Configure key and preferences.</p>
+
+      <section class="panel-content" style="display: grid; gap: 12px;">
+        <label>
+          OpenAI API key
+          <input id="apiKey" type="password" style="width: 100%;" placeholder="sk-..." />
+        </label>
+
+        <label>
+          Default model
+          <input id="model" type="text" style="width: 100%;" value="gpt-5-nano-2025-08-07" />
+        </label>
+
+        <label>
+          Payload budget (chars)
+          <input id="payloadBudget" type="number" min="3000" max="20000" step="500" value="12000" />
+        </label>
+
+        <label>
+          Max section chars
+          <input id="maxSectionChars" type="number" min="500" max="4000" step="100" value="2200" />
+        </label>
+
+        <label>
+          Request timeout (ms)
+          <input id="requestTimeout" type="number" min="5000" max="120000" step="1000" value="30000" />
+        </label>
+
+        <label>
+          <input id="visibleOnlyDefault" type="checkbox" />
+          Default to visible-only extraction
+        </label>
+
+        <div style="display: flex; gap: 8px;">
+          <button id="saveBtn" class="btn" type="button">Save</button>
+          <button id="clearBtn" class="btn outline" type="button">Clear key</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
